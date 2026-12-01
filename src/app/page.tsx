@@ -121,10 +121,42 @@ const STATS = [
 ];
 
 const TARGET_GROUPS = [
-  { icon: '🏢', label: 'Hausverwaltungen', desc: 'WEG-Verwaltungen und Miethausverwaltungen ab 20 Einheiten.' },
-  { icon: '👥', label: 'WEG-Verwalter', desc: 'Gemeinschaftseigentum: Treppenhäuser, Tiefgaragen, Außenanlagen.' },
-  { icon: '💼', label: 'Büro & Gewerbe', desc: 'Bürogebäude und Verwaltungsgebäude ab 300 m² Nutzfläche.' },
-  { icon: '🛍️', label: 'Einzelhandel', desc: 'Ladenflächen, Schaufenster und Nebenflächen regelmäßig gepflegt.' },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-primary">
+        <path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21V11h6v10"/>
+      </svg>
+    ),
+    label: 'Hausverwaltungen',
+    desc: 'WEG-Verwaltungen und Miethausverwaltungen ab 20 Einheiten.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-primary">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+    ),
+    label: 'WEG-Verwalter',
+    desc: 'Gemeinschaftseigentum: Treppenhäuser, Tiefgaragen, Außenanlagen.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-primary">
+        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4"/>
+      </svg>
+    ),
+    label: 'Büro & Gewerbe',
+    desc: 'Bürogebäude und Verwaltungsgebäude ab 300 m² Nutzfläche.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 text-primary">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    ),
+    label: 'Einzelhandel',
+    desc: 'Ladenflächen, Schaufenster und Nebenflächen regelmäßig gepflegt.',
+  },
 ];
 
 const USPS = [
@@ -334,7 +366,7 @@ export default async function HomePage() {
             {TARGET_GROUPS.map(({ icon, label, desc }, i) => (
               <ScrollReveal key={label} delay={i * 80}>
                 <div className="bg-white rounded-2xl p-7 border border-slate-100 shadow-sm hover:shadow-lg hover:border-primary/20 hover:-translate-y-1 transition-all duration-300 h-full">
-                  <div className="text-3xl mb-4">{icon}</div>
+                  <div className="w-12 h-12 rounded-xl bg-primary/8 flex items-center justify-center mb-5">{icon}</div>
                   <h3 className="text-base font-extrabold text-slate-900 mb-2">{label}</h3>
                   <p className="text-sm text-slate-500 leading-relaxed">{desc}</p>
                 </div>
@@ -393,9 +425,8 @@ export default async function HomePage() {
             </ScrollReveal>
 
             <div className="space-y-10">
-              {USPS.map(({ num, title, desc }, i) => (
-                <ScrollReveal key={num} delay={i * 100}>
-                  <div className="flex gap-6">
+              {USPS.map(({ num, title, desc }) => (
+                <div key={num} className="flex gap-6">
                     <div
                       className="text-5xl font-extrabold leading-none flex-shrink-0 select-none"
                       style={{ background: 'linear-gradient(135deg, rgba(75,184,245,0.4) 0%, rgba(45,201,78,0.4) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
@@ -407,7 +438,6 @@ export default async function HomePage() {
                       <p className="text-slate-500 leading-relaxed text-sm">{desc}</p>
                     </div>
                   </div>
-                </ScrollReveal>
               ))}
             </div>
           </div>
