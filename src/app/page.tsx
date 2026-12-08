@@ -9,6 +9,7 @@ import ScrollReveal from '@/components/home/ScrollReveal';
 import HeroAnimator from '@/components/home/HeroAnimator';
 import StatsCounter from '@/components/home/StatsCounter';
 import ImageReveal from '@/components/home/ImageReveal';
+import PriceCalculator from '@/components/home/PriceCalculator';
 
 export const metadata: Metadata = {
   title: 'Gebäudereinigung Neuwied & Koblenz für Gewerbekunden | Huwa',
@@ -479,7 +480,12 @@ export default async function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          8. TESTIMONIALS
+          8. PREISRECHNER
+      ═══════════════════════════════════════════════════ */}
+      <PriceCalculator />
+
+      {/* ═══════════════════════════════════════════════════
+          10. TESTIMONIALS
       ═══════════════════════════════════════════════════ */}
       {testimonials.length > 0 && (
         <section className="py-24 md:py-32 bg-white" aria-label="Kundenstimmen">

@@ -6,6 +6,7 @@ import Header from '@/components/layout/HeaderWrapper';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/shared/WhatsAppButton';
 import MobileCTABar from '@/components/shared/MobileCTABar';
+import StickyDesktopCTA from '@/components/shared/StickyDesktopCTA';
 import CookieBanner from '@/components/shared/CookieBanner';
 import GoogleTag from '@/components/tracking/GoogleTag';
 
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <main className="flex-1">{children}</main>
         <Footer />
+        <StickyDesktopCTA />
         <WhatsAppButton />
         <MobileCTABar />
         <CookieBanner />
