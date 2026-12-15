@@ -123,8 +123,8 @@ export default function HeroSection() {
         </h1>
 
         {/* Tagline */}
-        <p className="hero-tagline text-base sm:text-lg md:text-xl text-white/50 font-medium max-w-xl mx-auto leading-relaxed mb-10">
-          Festpreisgarantie für Hausverwaltungen, WEGs und Facility Manager.
+        <p className="hero-tagline text-base sm:text-lg md:text-xl text-white/50 font-medium max-w-xl mx-auto leading-relaxed mb-8">
+          Festpreisgarantie für Hausverwaltungen, WEGs und Facility Manager.{' '}
           <br className="hidden sm:block" />
           Kein Stundenlohn. Kein Risiko.
         </p>
