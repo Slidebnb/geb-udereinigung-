@@ -12,61 +12,64 @@ export default function HeroSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.1 });
-
-      // Words fly up from below — very dramatic
-      tl.from('.hero-word', {
-        yPercent: 120,
-        duration: 1.1,
+      // Words: fade+slide up — no overflow-hidden clipping needed
+      gsap.from('.hero-word', {
+        y: 60,
+        opacity: 0,
+        duration: 1.0,
         stagger: 0.09,
         ease: 'power4.out',
+        delay: 0.15,
       });
 
-      tl.from('.hero-tagline', {
-        y: 40,
+      gsap.from('.hero-tagline', {
+        y: 32,
         opacity: 0,
         duration: 0.8,
         ease: 'power3.out',
-      }, '-=0.4');
+        delay: 0.5,
+      });
 
-      tl.from('.hero-cta', {
+      gsap.from('.hero-cta', {
         y: 24,
         opacity: 0,
         duration: 0.6,
         stagger: 0.1,
         ease: 'power3.out',
-      }, '-=0.5');
+        delay: 0.65,
+      });
 
-      tl.from('.hero-stat', {
+      gsap.from('.hero-stat', {
         y: 20,
         opacity: 0,
         duration: 0.5,
         stagger: 0.08,
         ease: 'power3.out',
-      }, '-=0.4');
+        delay: 0.8,
+      });
 
-      // Scroll: hero fades and lifts as you scroll
+      // Scroll: hero fades out as you scroll away
       gsap.to('.hero-content', {
-        y: -80,
+        y: -60,
         opacity: 0,
-        scale: 0.95,
+        scale: 0.97,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '45% top',
+          end: '40% top',
           scrub: 1,
         },
       });
 
       // Orb parallax
       gsap.to('.hero-orb-a', {
-        y: -150,
+        y: -120,
         ease: 'none',
         scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 2 },
       });
       gsap.to('.hero-orb-b', {
-        y: -80,
+        y: -60,
         ease: 'none',
         scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: 3 },
       });
@@ -78,17 +81,16 @@ export default function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden bg-white"
+      className="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden bg-white pt-20"
     >
       {/* Background decorations */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="hero-orb-a absolute -top-32 -right-32 w-[700px] h-[700px] rounded-full bg-primary/10 blur-[120px]" />
-        <div className="hero-orb-b absolute -bottom-20 -left-20 w-[500px] h-[500px] rounded-full bg-green/8 blur-[100px]" />
-        {/* Dot grid */}
+        <div className="hero-orb-a absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[100px]" />
+        <div className="hero-orb-b absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-green/8 blur-[80px]" />
         <div
-          className="absolute inset-0 opacity-[0.5]"
+          className="absolute inset-0 opacity-[0.4]"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(75,184,245,0.15) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, rgba(75,184,245,0.18) 1px, transparent 1px)',
             backgroundSize: '32px 32px',
           }}
         />
@@ -102,29 +104,23 @@ export default function HeroSection() {
           Neuwied · Koblenz · Region
         </div>
 
-        {/* Headline */}
-        <h1 className="font-black leading-[0.88] tracking-[-0.04em] text-gray-900 mb-6">
-          <span className="block overflow-hidden">
-            <span className="hero-word inline-block text-[17vw] sm:text-[13vw] md:text-[11vw] lg:text-[10vw]">
-              Gebäude–
-            </span>
+        {/* Headline — no overflow-hidden, plain block display */}
+        <h1 className="font-black tracking-[-0.03em] text-gray-900 mb-6 leading-[0.9]">
+          <span className="hero-word block text-[16vw] sm:text-[12vw] md:text-[10vw] lg:text-[9vw]">
+            Gebäude–
           </span>
-          <span className="block overflow-hidden">
-            <span className="hero-word inline-block text-[17vw] sm:text-[13vw] md:text-[11vw] lg:text-[10vw] text-primary">
-              reinigung
-            </span>
+          <span className="hero-word block text-[16vw] sm:text-[12vw] md:text-[10vw] lg:text-[9vw] text-primary">
+            reinigung
           </span>
-          <span className="block overflow-hidden">
-            <span className="hero-word inline-block text-[17vw] sm:text-[13vw] md:text-[11vw] lg:text-[10vw]">
-              die hält.
-            </span>
+          <span className="hero-word block text-[16vw] sm:text-[12vw] md:text-[10vw] lg:text-[9vw]">
+            die hält.
           </span>
         </h1>
 
         {/* Tagline */}
         <p className="hero-tagline text-base sm:text-lg md:text-xl text-gray-500 font-medium max-w-xl mx-auto leading-relaxed mb-8">
           Festpreisgarantie für Hausverwaltungen, WEGs und Facility Manager.{' '}
-          <br className="hidden sm:block" />
+          <span className="hidden sm:inline"><br /></span>
           Kein Stundenlohn. Kein Risiko.
         </p>
 
