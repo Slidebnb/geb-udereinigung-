@@ -9,6 +9,7 @@ import MobileCTABar from '@/components/shared/MobileCTABar';
 import StickyDesktopCTA from '@/components/shared/StickyDesktopCTA';
 import CookieBanner from '@/components/shared/CookieBanner';
 import GoogleTag from '@/components/tracking/GoogleTag';
+import LenisProvider from '@/components/providers/LenisProvider';
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap', weight: ['400','500','600','700','800'] });
 
@@ -74,7 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-        <main className="flex-1">{children}</main>
+        <LenisProvider>
+          <main className="flex-1">{children}</main>
+        </LenisProvider>
         <Footer />
         <StickyDesktopCTA />
         <WhatsAppButton />
