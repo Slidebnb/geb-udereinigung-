@@ -24,42 +24,26 @@ export default function HeroSection() {
       });
 
       gsap.from('.hero-tagline', {
-        y: 32,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: 0.5,
-      });
-
-      gsap.from('.hero-cta', {
         y: 24,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
+        duration: 0.7,
         ease: 'power3.out',
-        delay: 0.65,
+        delay: 0.38,
       });
 
-      gsap.from('.hero-stat', {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power3.out',
-        delay: 0.8,
-      });
+      // CTAs + Stats: CSS-Animation (hero-fade-up), kein GSAP — garantiert sichtbar
 
-      // Scroll: hero fades out as you scroll away
+      // Scroll: hero zieht leicht raus beim Scrollen
       gsap.to('.hero-content', {
-        y: -60,
-        opacity: 0,
+        y: -50,
+        opacity: 0.2,
         scale: 0.97,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
-          start: 'top top',
-          end: '40% top',
-          scrub: 1,
+          start: '15% top',
+          end: '55% top',
+          scrub: 1.5,
         },
       });
 
@@ -125,32 +109,39 @@ export default function HeroSection() {
           Kein Stundenlohn. Kein Risiko.
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-14">
+        {/* CTAs — CSS-Animation, garantiert sichtbar */}
+        <div
+          className="hero-fade-up flex flex-col sm:flex-row gap-4 justify-center items-center mb-14"
+          style={{ animationDelay: '0.52s' }}
+        >
           <Link
             href="/angebot"
-            className="hero-cta group inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-primary text-white font-black text-base sm:text-lg hover:bg-primary/90 active:scale-95 shadow-lg shadow-primary/25 transition-all duration-200"
+            className="group inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-primary text-white font-black text-base sm:text-lg hover:bg-primary/90 active:scale-95 shadow-lg shadow-primary/25 transition-all duration-200"
           >
             Kostenloses Angebot
             <span className="group-hover:translate-x-1.5 transition-transform duration-200">→</span>
           </Link>
           <a
             href="tel:+4926317499960"
-            className="hero-cta inline-flex items-center gap-3 px-6 py-4 rounded-xl border-2 border-gray-200 text-gray-700 hover:border-primary hover:text-primary font-semibold text-sm sm:text-base transition-all duration-200"
+            className="inline-flex items-center gap-3 px-6 py-4 rounded-xl border-2 border-gray-200 text-gray-700 hover:border-primary hover:text-primary font-semibold text-sm sm:text-base transition-all duration-200"
           >
             <span className="text-primary">📞</span>
             02631 7499960
           </a>
         </div>
 
-        {/* Stats */}
+        {/* Stats — CSS-Animation, garantiert sichtbar */}
         <div className="flex flex-row gap-8 sm:gap-16 justify-center items-center border-t border-gray-100 pt-10">
           {[
             { val: '10+', label: 'Jahre Erfahrung' },
             { val: '200+', label: 'Objekte betreut' },
             { val: '100%', label: 'Festpreisgarantie' },
           ].map((s, i) => (
-            <div key={i} className="hero-stat text-center">
+            <div
+              key={i}
+              className="hero-fade-up text-center"
+              style={{ animationDelay: `${0.65 + i * 0.1}s` }}
+            >
               <div className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900">{s.val}</div>
               <div className="text-[10px] sm:text-xs text-gray-400 font-semibold tracking-widest uppercase mt-1">{s.label}</div>
             </div>
