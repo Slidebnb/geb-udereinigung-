@@ -15,7 +15,8 @@ const SERVICES = [
     desc: 'Professionelle Reinigung für Wohn- und Gewerbeimmobilien — von Treppenhäusern über Büros bis zu Fassaden. Regelmäßig, zuverlässig, zum Festpreis.',
     benefits: ['Treppenhäuser & Gemeinschaftsflächen', 'Bürogebäude & Verwaltung', 'Festpreisgarantie schriftlich'],
     href: '/leistungen/gebaeudereinigung',
-    bg: '#0A1B30',
+    bg: '#ffffff',
+    bgDot: 'rgba(75,184,245,0.06)',
     accentColor: '#4BB8F5',
   },
   {
@@ -25,7 +26,8 @@ const SERVICES = [
     desc: 'Schaufenster, Fassadenverglasung und Innenfenster — streifenfrei, termingerecht und professionell für jede Höhe.',
     benefits: ['Schaufenster & Fassaden', 'Hochhausfenster & Seilzugang', 'Regelmäßige Wartungsverträge'],
     href: '/leistungen/glasreinigung',
-    bg: '#071A26',
+    bg: '#f9fafb',
+    bgDot: 'rgba(45,201,78,0.06)',
     accentColor: '#2DC94E',
   },
   {
@@ -35,7 +37,8 @@ const SERVICES = [
     desc: 'Regelmäßige Reinigung auf Festpreisbasis. Ihr Objekt bleibt dauerhaft sauber — ohne Überraschungen auf der Rechnung.',
     benefits: ['Büro & Open Space', 'Flexible Reinigungsrhythmen', 'Fester Ansprechpartner'],
     href: '/leistungen/unterhaltsreinigung',
-    bg: '#0D1B35',
+    bg: '#fffdf5',
+    bgDot: 'rgba(201,168,76,0.06)',
     accentColor: '#C9A84C',
   },
   {
@@ -45,7 +48,8 @@ const SERVICES = [
     desc: 'Wartung, Kontrolle und Kleinreparaturen — alles aus einer Hand für Hausverwaltungen, die einen zuverlässigen Partner suchen.',
     benefits: ['Wartung & Inspektion', 'Kleinreparaturen', 'Winterdienst optional'],
     href: '/leistungen/hausmeisterdienste',
-    bg: '#0A1D2E',
+    bg: '#f0f9ff',
+    bgDot: 'rgba(75,184,245,0.08)',
     accentColor: '#4BB8F5',
   },
 ];
@@ -53,7 +57,6 @@ const SERVICES = [
 export default function StackingServices() {
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  // Lazy initializer: reads window synchronously on first client render (safe because ssr: false)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
 
   useEffect(() => {
@@ -69,7 +72,6 @@ export default function StackingServices() {
       const cards = gsap.utils.toArray<HTMLElement>('.stack-card');
       const count = cards.length;
 
-      // Pin the outer wrapper for the total stacking scroll
       ScrollTrigger.create({
         trigger: outerRef.current,
         start: 'top top',
@@ -78,7 +80,6 @@ export default function StackingServices() {
         pinSpacing: true,
       });
 
-      // Each card (except first) slides up from below
       cards.forEach((card, i) => {
         if (i === 0) return;
 
@@ -101,7 +102,6 @@ export default function StackingServices() {
         );
       });
 
-      // Progress bar
       gsap.to('.services-progress-bar', {
         scaleX: 1,
         ease: 'none',
@@ -117,24 +117,24 @@ export default function StackingServices() {
     return () => ctx.revert();
   }, [isMobile]);
 
-  // Mobile: simple fade-up cards
+  // Mobile: simple cards
   if (isMobile) {
     return (
-      <section className="bg-[#050D1A] py-20 px-6">
+      <section className="bg-white py-20 px-6">
         <div className="mb-10">
           <span className="text-primary text-xs font-bold tracking-widest uppercase">Leistungen</span>
-          <h2 className="text-4xl font-extrabold text-white mt-2 leading-tight">Was wir<br />anbieten.</h2>
+          <h2 className="text-4xl font-extrabold text-gray-900 mt-2 leading-tight">Was wir<br />anbieten.</h2>
         </div>
         <div className="flex flex-col gap-4">
           {SERVICES.map((s, i) => (
             <Link
               href={s.href}
               key={i}
-              className="group block rounded-2xl p-6 border border-white/8 hover:border-white/20 transition-colors duration-300"
+              className="group block rounded-2xl p-6 border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-md transition-all duration-300"
               style={{ background: s.bg }}
             >
               <div className="flex items-start justify-between mb-4">
-                <span className="text-xs font-bold tracking-widest opacity-30 text-white">{s.num}</span>
+                <span className="text-xs font-bold tracking-widest text-gray-300">{s.num}</span>
                 <span
                   className="text-xs font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full"
                   style={{ color: s.accentColor, background: `${s.accentColor}18` }}
@@ -148,10 +148,10 @@ export default function StackingServices() {
               >
                 {s.title}
               </h3>
-              <p className="text-white/60 text-sm leading-relaxed mb-4">{s.desc}</p>
+              <p className="text-gray-500 text-sm leading-relaxed mb-4">{s.desc}</p>
               <ul className="space-y-1.5">
                 {s.benefits.map((b, j) => (
-                  <li key={j} className="flex items-center gap-2 text-xs text-white/50">
+                  <li key={j} className="flex items-center gap-2 text-xs text-gray-400">
                     <span style={{ color: s.accentColor }}>✓</span> {b}
                   </li>
                 ))}
@@ -165,16 +165,14 @@ export default function StackingServices() {
 
   // Desktop: stacking cards
   return (
-    <div ref={outerRef} className="relative h-screen bg-[#050D1A] overflow-hidden">
-      {/* Section label */}
+    <div ref={outerRef} className="relative h-screen bg-white overflow-hidden">
       <div className="absolute top-8 left-12 z-50">
-        <span className="text-white/30 text-xs font-bold tracking-widest uppercase">
+        <span className="text-gray-400 text-xs font-bold tracking-widest uppercase">
           Unsere Leistungen
         </span>
       </div>
 
-      {/* Progress bar */}
-      <div className="absolute top-0 left-0 right-0 h-0.5 z-50 bg-white/8">
+      <div className="absolute top-0 left-0 right-0 h-0.5 z-50 bg-gray-100">
         <div
           className="services-progress-bar h-full bg-primary origin-left"
           style={{ transform: 'scaleX(0)' }}
@@ -186,16 +184,20 @@ export default function StackingServices() {
           <div
             key={i}
             className="stack-card absolute inset-0 h-full flex items-center justify-center px-12 lg:px-20"
-            style={{ background: s.bg, zIndex: i + 1 }}
+            style={{
+              background: s.bg,
+              zIndex: i + 1,
+              backgroundImage: `radial-gradient(circle at 70% 50%, ${s.bgDot} 0%, transparent 60%)`,
+            }}
           >
             <div className="w-full max-w-6xl mx-auto grid grid-cols-2 gap-16 items-center">
               {/* Left: Text */}
               <div>
                 <div className="flex items-center gap-4 mb-6">
-                  <span className="text-7xl font-black opacity-10 text-white leading-none">{s.num}</span>
+                  <span className="text-7xl font-black text-gray-100 leading-none">{s.num}</span>
                   <span
                     className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full"
-                    style={{ color: s.accentColor, background: `${s.accentColor}18` }}
+                    style={{ color: s.accentColor, background: `${s.accentColor}15` }}
                   >
                     {s.subtitle}
                   </span>
@@ -208,7 +210,7 @@ export default function StackingServices() {
                   {s.title}
                 </h2>
 
-                <p className="text-white/60 text-lg leading-relaxed max-w-md mb-8">{s.desc}</p>
+                <p className="text-gray-500 text-lg leading-relaxed max-w-md mb-8">{s.desc}</p>
 
                 <Link
                   href={s.href}
@@ -225,23 +227,22 @@ export default function StackingServices() {
                 {s.benefits.map((b, j) => (
                   <div
                     key={j}
-                    className="flex items-center gap-4 p-5 rounded-2xl border"
-                    style={{ borderColor: `${s.accentColor}20`, background: `${s.accentColor}08` }}
+                    className="flex items-center gap-4 p-5 rounded-2xl border shadow-sm"
+                    style={{ borderColor: `${s.accentColor}25`, background: `${s.accentColor}08` }}
                   >
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"
-                      style={{ background: `${s.accentColor}18` }}
+                      style={{ background: `${s.accentColor}20`, color: s.accentColor }}
                     >
                       ✓
                     </div>
-                    <span className="text-white/80 font-medium">{b}</span>
+                    <span className="text-gray-700 font-medium">{b}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Card number indicator bottom right */}
-            <div className="absolute bottom-10 right-12 text-xs text-white/20 font-mono">
+            <div className="absolute bottom-10 right-12 text-xs text-gray-300 font-mono">
               {String(i + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}
             </div>
           </div>
