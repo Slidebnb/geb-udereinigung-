@@ -47,8 +47,8 @@ export default function Header({ settings = {} }: HeaderProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#0D1008]/95 backdrop-blur-md border-b border-white/8 shadow-[0_4px_32px_rgba(0,0,0,0.4)]'
-            : 'bg-transparent'
+            ? 'bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm'
+            : 'bg-white/80 backdrop-blur-sm'
         }`}
       >
         <div className="container mx-auto flex items-center justify-between h-20 px-4 md:px-6">
@@ -64,7 +64,7 @@ export default function Header({ settings = {} }: HeaderProps) {
               <Link
                 key={href}
                 href={href}
-                className="px-4 py-2 text-sm font-semibold text-white/70 hover:text-white rounded-lg hover:bg-white/8 transition-all duration-300"
+                className="px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition-all duration-300"
               >
                 {label}
               </Link>
@@ -76,7 +76,7 @@ export default function Header({ settings = {} }: HeaderProps) {
             <a
               href={`tel:${phone}`}
               onClick={trackPhoneClick}
-              className="text-sm text-white/50 hover:text-primary transition-colors duration-300 font-medium"
+              className="text-sm text-gray-500 hover:text-primary transition-colors duration-300 font-medium"
             >
               {phone}
             </a>
@@ -95,17 +95,17 @@ export default function Header({ settings = {} }: HeaderProps) {
             className="lg:hidden relative w-11 h-11 flex flex-col items-center justify-center gap-1.5"
           >
             <span
-              className={`block w-6 h-0.5 bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+              className={`block w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
                 open ? 'rotate-45 translate-y-2' : ''
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`block w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 open ? 'opacity-0 scale-x-0' : ''
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+              className={`block w-6 h-0.5 bg-gray-800 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
                 open ? '-rotate-45 -translate-y-2' : ''
               }`}
             />

@@ -19,8 +19,8 @@ export default function HuwaLogo({ iconSize = 40, showText = true, className = '
       />
       {showText && (
         <div>
-          <div className="font-extrabold text-white text-lg leading-none tracking-widest">HUWA</div>
-          <div className="text-[9px] text-white/40 leading-none tracking-[0.2em] uppercase mt-0.5">
+          <div className="font-extrabold text-gray-900 text-lg leading-none tracking-widest">HUWA</div>
+          <div className="text-[9px] text-gray-400 leading-none tracking-[0.2em] uppercase mt-0.5">
             Gebäudereinigung
           </div>
         </div>

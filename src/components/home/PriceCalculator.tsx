@@ -39,39 +39,32 @@ export default function PriceCalculator() {
   const selectedFreq    = FREQUENCIES.find(x => x.value === frequency)!;
 
   return (
-    <section className="py-24 md:py-32 bg-[#050D1A] relative overflow-hidden" id="preisrechner">
-      {/* Subtle grid */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} aria-hidden="true" />
+    <section className="py-24 md:py-32 bg-gray-50 relative overflow-hidden border-t border-gray-100" id="preisrechner">
+      {/* Subtle dot grid */}
+      <div className="absolute inset-0 opacity-[0.4]" style={{ backgroundImage: 'radial-gradient(circle, #d1d5db 1px, transparent 1px)', backgroundSize: '28px 28px' }} aria-hidden="true" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary/70 block mb-3">Preisrechner</span>
+          <span className="text-xs font-bold uppercase tracking-[0.15em] text-primary block mb-3">Preisrechner</span>
           <h2
-            className="font-extrabold leading-tight mb-4"
-            style={{
-              fontSize: 'clamp(1.75rem, 4vw, 3rem)',
-              background: 'linear-gradient(135deg, #FFFFFF 0%, #9B9B9B 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              textWrap: 'balance',
-            }}
+            className="font-extrabold leading-tight mb-4 text-gray-900"
+            style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', textWrap: 'balance' }}
           >
             Was kostet Ihre Reinigung?
           </h2>
-          <p className="text-white/40 max-w-lg mx-auto text-base" style={{ textWrap: 'pretty' }}>
+          <p className="text-gray-400 max-w-lg mx-auto text-base" style={{ textWrap: 'pretty' }}>
             Erste Orientierung in Sekunden. Das genaue Festpreisangebot erstellen wir nach kostenloser Besichtigung.
           </p>
         </div>
 
         {/* Calculator card */}
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white/[0.04] border border-white/10 rounded-3xl p-8 md:p-10 backdrop-blur-sm">
+          <div className="bg-white border border-gray-200 rounded-3xl p-8 md:p-10 shadow-sm">
 
             {/* Service selector */}
             <div className="mb-8">
-              <label className="text-xs font-bold uppercase tracking-[0.15em] text-white/40 block mb-3">Leistung wählen</label>
+              <label className="text-xs font-bold uppercase tracking-[0.15em] text-gray-400 block mb-3">Leistung wählen</label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {SERVICES.map(s => (
                   <button
@@ -80,7 +73,7 @@ export default function PriceCalculator() {
                     className={`px-4 py-3 rounded-xl text-sm font-semibold text-left transition-all duration-200 ${
                       service === s.value
                         ? 'bg-primary text-white shadow-lg shadow-primary/20'
-                        : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80 border border-white/8'
+                        : 'bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-700 border border-gray-200'
                     }`}
                   >
                     {s.label}
@@ -92,8 +85,8 @@ export default function PriceCalculator() {
             {/* Fläche slider */}
             <div className="mb-8">
               <div className="flex justify-between items-baseline mb-3">
-                <label className="text-xs font-bold uppercase tracking-[0.15em] text-white/40">Fläche</label>
-                <span className="text-2xl font-extrabold text-white tabular-nums">{area.toLocaleString('de-DE')} m²</span>
+                <label className="text-xs font-bold uppercase tracking-[0.15em] text-gray-400">Fläche</label>
+                <span className="text-2xl font-extrabold text-gray-900 tabular-nums">{area.toLocaleString('de-DE')} m²</span>
               </div>
               <div className="relative">
                 <input
@@ -105,11 +98,11 @@ export default function PriceCalculator() {
                   onChange={e => setArea(Number(e.target.value))}
                   className="w-full h-2 rounded-full appearance-none cursor-pointer"
                   style={{
-                    background: `linear-gradient(to right, #4BB8F5 0%, #4BB8F5 ${((area - 50) / 2950) * 100}%, rgba(255,255,255,0.1) ${((area - 50) / 2950) * 100}%, rgba(255,255,255,0.1) 100%)`,
+                    background: `linear-gradient(to right, #4BB8F5 0%, #4BB8F5 ${((area - 50) / 2950) * 100}%, #e5e7eb ${((area - 50) / 2950) * 100}%, #e5e7eb 100%)`,
                     accentColor: '#4BB8F5',
                   }}
                 />
-                <div className="flex justify-between text-xs text-white/25 mt-2">
+                <div className="flex justify-between text-xs text-gray-300 mt-2">
                   <span>50 m²</span>
                   <span>3.000 m²</span>
                 </div>
@@ -118,7 +111,7 @@ export default function PriceCalculator() {
 
             {/* Häufigkeit */}
             <div className="mb-10">
-              <label className="text-xs font-bold uppercase tracking-[0.15em] text-white/40 block mb-3">Häufigkeit</label>
+              <label className="text-xs font-bold uppercase tracking-[0.15em] text-gray-400 block mb-3">Häufigkeit</label>
               <div className="flex flex-wrap gap-2">
                 {FREQUENCIES.map(f => (
                   <button
@@ -127,7 +120,7 @@ export default function PriceCalculator() {
                     className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
                       frequency === f.value
                         ? 'bg-primary text-white'
-                        : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/70 border border-white/8'
+                        : 'bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 border border-gray-200'
                     }`}
                   >
                     {f.label}
@@ -137,9 +130,9 @@ export default function PriceCalculator() {
             </div>
 
             {/* Result */}
-            <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <div className="text-xs font-bold uppercase tracking-[0.15em] text-white/30 mb-2">
+                <div className="text-xs font-bold uppercase tracking-[0.15em] text-gray-300 mb-2">
                   {selectedService.label} · {selectedFreq.label} · {area.toLocaleString('de-DE')} m²
                 </div>
                 <div className="flex items-baseline gap-3">
@@ -155,9 +148,9 @@ export default function PriceCalculator() {
                   >
                     {result.min}€ – {result.max}€
                   </span>
-                  <span className="text-white/30 text-sm">netto / Reinigung</span>
+                  <span className="text-gray-400 text-sm">netto / Reinigung</span>
                 </div>
-                <p className="text-white/25 text-xs mt-2">Richtwert. Festpreis nach kostenloser Objektbesichtigung.</p>
+                <p className="text-gray-300 text-xs mt-2">Richtwert. Festpreis nach kostenloser Objektbesichtigung.</p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
@@ -171,7 +164,7 @@ export default function PriceCalculator() {
             </div>
           </div>
 
-          <p className="text-center text-white/20 text-xs mt-4">
+          <p className="text-center text-gray-300 text-xs mt-4">
             Alle Preise netto zzgl. 19&nbsp;% MwSt. · Nur für gewerbliche Kunden.
           </p>
         </div>
