@@ -12,14 +12,15 @@ export default function HeroSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Words: fade+slide up — no overflow-hidden clipping needed
+      // Words: dramatic fly-up from below
       gsap.from('.hero-word', {
-        y: 60,
+        y: 90,
         opacity: 0,
-        duration: 1.0,
-        stagger: 0.09,
+        scale: 0.95,
+        duration: 1.1,
+        stagger: 0.12,
         ease: 'power4.out',
-        delay: 0.15,
+        delay: 0.1,
       });
 
       gsap.from('.hero-tagline', {

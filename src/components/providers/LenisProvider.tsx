@@ -14,11 +14,26 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     let lenisInstance: InstanceType<typeof Lenis> | null = null;
     let tickerFn: ((time: number) => void) | null = null;
 
+    const doRefresh = () => ScrollTrigger.refresh();
+    const scheduleRefresh = () => {
+      if (document.readyState === 'complete') {
+        setTimeout(doRefresh, 120);
+      } else {
+        window.addEventListener('load', doRefresh, { once: true });
+      }
+    };
+
+    // Skip Lenis on mobile — native scroll is smoother on touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      scheduleRefresh();
+      return;
+    }
+
     import('lenis').then(({ default: LenisClass }) => {
       lenisInstance = new LenisClass({
-        duration: 1.2,
+        duration: 1.1,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        touchMultiplier: 2,
+        smoothWheel: true,
         infinite: false,
       });
 
@@ -28,14 +43,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       gsap.ticker.add(tickerFn);
       gsap.ticker.lagSmoothing(0);
 
-      // ScrollTrigger.refresh() needs to run after all components have mounted
-      // 'load' may already be past, so check readyState
-      const doRefresh = () => ScrollTrigger.refresh();
-      if (document.readyState === 'complete') {
-        setTimeout(doRefresh, 100);
-      } else {
-        window.addEventListener('load', doRefresh, { once: true });
-      }
+      scheduleRefresh();
     }).catch(() => { /* Lenis optional — GSAP works standalone */ });
 
     return () => {

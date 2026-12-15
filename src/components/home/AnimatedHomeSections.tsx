@@ -18,29 +18,6 @@ interface Props {
   testimonials: Testimonial[];
 }
 
-function useScrollReveal(selector: string, vars?: gsap.TweenVars) {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const els = gsap.utils.toArray<HTMLElement>(selector);
-    els.forEach((el) => {
-      gsap.from(el, {
-        y: 48,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power3.out',
-        ...vars,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none',
-        },
-      });
-    });
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-}
-
 // ─── Stats ────────────────────────────────────────────────────────────────────
 const STATS = [
   { value: 'Seit 2023', label: 'in der Region tätig' },
@@ -54,17 +31,14 @@ function StatsSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray<HTMLElement>('.stat-item');
-      gsap.from(items, {
-        y: 60,
+      gsap.from('.stat-item', {
+        y: 70,
         opacity: 0,
-        duration: 0.8,
+        scale: 0.95,
+        duration: 0.9,
         stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%' },
       });
 
       STATS.forEach((s) => {
@@ -82,7 +56,6 @@ function StatsSection() {
         });
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
@@ -157,24 +130,31 @@ function TargetGroupsSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Heading words fly in
+      gsap.from('.sw', {
+        y: 70,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
+
+      // Cards fly in from their directions
       const cards = gsap.utils.toArray<HTMLElement>('.tg-card');
       cards.forEach((card, i) => {
         const dir = TARGET_GROUPS[i].from;
         gsap.from(card, {
-          x: dir === 'left' ? -60 : dir === 'right' ? 60 : 0,
-          y: dir === 'bottom' ? 60 : 0,
+          x: dir === 'left' ? -70 : dir === 'right' ? 70 : 0,
+          y: dir === 'bottom' ? 70 : 0,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.85,
           delay: i * 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-          },
+          ease: 'power4.out',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
         });
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
@@ -184,8 +164,11 @@ function TargetGroupsSection() {
         <div className="mb-12 md:mb-16">
           <span className="text-primary text-xs font-bold tracking-widest uppercase">Für wen</span>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mt-2 leading-tight">
-            Wir reinigen für<br />
-            <span className="text-primary">Profis.</span>
+            <span className="sw inline-block mr-[0.2em]">Wir</span>
+            <span className="sw inline-block mr-[0.2em]">reinigen</span>
+            <span className="sw inline-block">für</span>
+            <br />
+            <span className="sw inline-block text-primary">Profis.</span>
           </h2>
           <p className="text-gray-400 mt-4 max-w-md text-base sm:text-lg">
             Keine Privathaushalte. Nur gewerbliche Partner, die Zuverlässigkeit erwarten.
@@ -229,13 +212,12 @@ function TaglineSection() {
           const progress = self.progress;
           words.forEach((word, i) => {
             const wordProgress = Math.max(0, Math.min(1, (progress * words.length) - i));
-            (word as HTMLElement).style.opacity = String(0.12 + wordProgress * 0.88);
-            (word as HTMLElement).style.transform = `translateY(${(1 - wordProgress) * 20}px)`;
+            (word as HTMLElement).style.opacity = String(0.1 + wordProgress * 0.9);
+            (word as HTMLElement).style.transform = `translateY(${(1 - wordProgress) * 24}px)`;
           });
         },
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
@@ -249,12 +231,12 @@ function TaglineSection() {
       </div>
 
       <div className="max-w-5xl mx-auto relative">
-        <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15] text-wrap-balance">
+        <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.15]">
           {TAGLINE_WORDS.map((word, i) => (
             <span
               key={i}
               className="tagline-word inline-block mr-[0.3em] text-gray-900"
-              style={{ opacity: 0.12, transform: 'translateY(20px)', transition: 'none', willChange: 'opacity, transform' }}
+              style={{ opacity: 0.1, transform: 'translateY(24px)', transition: 'none', willChange: 'opacity, transform' }}
             >
               {word}
             </span>
@@ -292,19 +274,24 @@ function WhyHuwaSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.from('.sw', {
+        y: 70,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
+
       gsap.from('.usp-item', {
-        x: -80,
+        x: -70,
         opacity: 0,
         duration: 0.9,
         stagger: 0.18,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
@@ -314,8 +301,11 @@ function WhyHuwaSection() {
         <div className="md:sticky md:top-32">
           <span className="text-primary text-xs font-bold tracking-widest uppercase">Warum Huwa</span>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mt-2 leading-tight">
-            Drei Gründe,<br />
-            <span className="text-primary">die zählen.</span>
+            <span className="sw inline-block mr-[0.2em]">Drei</span>
+            <span className="sw inline-block mr-[0.2em]">Gründe,</span>
+            <br />
+            <span className="sw inline-block text-primary mr-[0.2em]">die</span>
+            <span className="sw inline-block text-primary">zählen.</span>
           </h2>
           <p className="text-gray-400 mt-4 text-base leading-relaxed max-w-sm">
             Wir machen keine Versprechen, die wir nicht halten können. Diese drei stehen in jedem Vertrag.
@@ -363,17 +353,22 @@ function ProcessSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const steps = gsap.utils.toArray<HTMLElement>('.process-step');
-      gsap.from(steps, {
-        y: 60,
+      gsap.from('.sw', {
+        y: 70,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
+
+      gsap.from('.process-step', {
+        y: 70,
         opacity: 0,
         duration: 0.8,
         stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
       });
 
       gsap.from('.process-line', {
@@ -381,13 +376,9 @@ function ProcessSection() {
         transformOrigin: 'left center',
         duration: 1.2,
         ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-        },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
@@ -397,8 +388,12 @@ function ProcessSection() {
         <div className="mb-12 md:mb-16">
           <span className="text-primary text-xs font-bold tracking-widest uppercase">Wie es funktioniert</span>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mt-2 leading-tight">
-            In 3 Schritten<br />
-            <span className="text-primary">zum Vertrag.</span>
+            <span className="sw inline-block mr-[0.2em]">In</span>
+            <span className="sw inline-block mr-[0.2em]">3</span>
+            <span className="sw inline-block">Schritten</span>
+            <br />
+            <span className="sw inline-block text-primary mr-[0.2em]">zum</span>
+            <span className="sw inline-block text-primary">Vertrag.</span>
           </h2>
         </div>
 
@@ -443,16 +438,32 @@ function ProcessSection() {
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.testimonial-card', {
+        y: 70,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%' },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   if (!testimonials.length) return null;
 
   return (
-    <section className="bg-white py-20 sm:py-28 px-6">
+    <section ref={sectionRef} className="bg-white py-20 sm:py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <span className="text-primary text-xs font-bold tracking-widest uppercase">Bewertungen</span>
         <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mt-2 mb-10">Was Kunden sagen.</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.map((t) => (
-            <div key={t.id} className="p-6 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
+            <div key={t.id} className="testimonial-card p-6 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
               <div className="flex gap-0.5 mb-4">
                 {Array.from({ length: t.rating }).map((_, i) => (
                   <span key={i} className="text-gold text-sm">★</span>
@@ -509,10 +520,7 @@ function FAQItem({ q, a }: { q: string; a: string; index: number }) {
           +
         </span>
       </button>
-      <div
-        ref={bodyRef}
-        style={{ height: 0, overflow: 'hidden', opacity: 0 }}
-      >
+      <div ref={bodyRef} style={{ height: 0, overflow: 'hidden', opacity: 0 }}>
         <p className="text-gray-400 text-sm leading-relaxed pb-5">{a}</p>
       </div>
     </div>
@@ -524,16 +532,21 @@ function FAQSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      gsap.from('.sw', {
+        y: 70,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
       gsap.from('.faq-item', {
         y: 32,
         opacity: 0,
         duration: 0.6,
         stagger: 0.08,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' },
       });
     }, sectionRef);
     return () => ctx.revert();
@@ -544,7 +557,8 @@ function FAQSection() {
       <div className="max-w-3xl mx-auto">
         <span className="text-primary text-xs font-bold tracking-widest uppercase">FAQ</span>
         <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mt-2 mb-10 leading-tight">
-          Häufige Fragen.
+          <span className="sw inline-block mr-[0.2em]">Häufige</span>
+          <span className="sw inline-block">Fragen.</span>
         </h2>
         <div>
           {FAQS.map((f, i) => (
@@ -564,16 +578,21 @@ function FinalCTASection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.cta-content > *', {
-        y: 48,
+      gsap.from('.sw', {
+        y: 70,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' },
+      });
+      gsap.from('.cta-sub', {
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
         ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' },
       });
     }, sectionRef);
     return () => ctx.revert();
@@ -588,18 +607,21 @@ function FinalCTASection() {
         <div className="w-[700px] h-[400px] bg-primary/6 rounded-full blur-[150px]" />
       </div>
 
-      <div className="relative max-w-4xl mx-auto text-center cta-content">
-        <span className="text-primary text-xs font-bold tracking-widest uppercase">Bereit starten</span>
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 mt-4 mb-6 leading-tight text-wrap-balance">
-          Jetzt Festpreisangebot<br />
-          <span className="text-primary">kostenfrei anfragen.</span>
+      <div className="relative max-w-4xl mx-auto text-center">
+        <span className="cta-sub text-primary text-xs font-bold tracking-widest uppercase">Bereit starten</span>
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 mt-4 mb-6 leading-tight">
+          <span className="sw inline-block mr-[0.2em]">Jetzt</span>
+          <span className="sw inline-block mr-[0.2em]">Festpreisangebot</span>
+          <br />
+          <span className="sw inline-block text-primary mr-[0.2em]">kostenfrei</span>
+          <span className="sw inline-block text-primary">anfragen.</span>
         </h2>
-        <p className="text-gray-400 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+        <p className="cta-sub text-gray-400 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
           Wir besichtigen Ihr Objekt, erstellen ein schriftliches Angebot
           und antworten innerhalb von 24 Stunden.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div className="cta-sub flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
             href="/angebot"
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-primary text-white font-bold text-base hover:bg-primary/90 active:scale-95 shadow-lg shadow-primary/20 transition-all duration-200"
@@ -615,7 +637,7 @@ function FinalCTASection() {
           </a>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
+        <div className="cta-sub mt-10 flex flex-wrap gap-4 justify-center">
           {['Festpreisgarantie', 'Kostenlose Besichtigung', '24h Antwort'].map((badge) => (
             <span
               key={badge}

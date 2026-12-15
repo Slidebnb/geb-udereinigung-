@@ -8,8 +8,8 @@ import MarqueeTicker from '@/components/home/MarqueeTicker';
 import dynamic from 'next/dynamic';
 
 const StackingServices = dynamic(() => import('@/components/home/StackingServices'), { ssr: false });
-import PriceCalculator from '@/components/home/PriceCalculator';
-import AnimatedHomeSections from '@/components/home/AnimatedHomeSections';
+const PriceCalculator = dynamic(() => import('@/components/home/PriceCalculator'), { ssr: false });
+const AnimatedHomeSections = dynamic(() => import('@/components/home/AnimatedHomeSections'));
 
 export const metadata: Metadata = {
   title: 'Gebäudereinigung Neuwied & Koblenz für Gewerbekunden | Huwa',
