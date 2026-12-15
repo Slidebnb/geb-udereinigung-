@@ -7,11 +7,29 @@ on:
       - main
 
 jobs:
-  deploy:
-    name: Deploy via SSH
+  build-and-deploy:
+    name: Build & Deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to Hetzner Server
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Next.js bauen (inkl. Prisma Generate)
+        run: npm run build
+        env:
+          DATABASE_URL: "file:/tmp/prisma-build.db"
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Code auf Server aktualisieren
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DEPLOY_HOST }}
@@ -19,30 +37,43 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           port: 22
           script: |
+            set -e
             cd /var/www/huwa
             git fetch origin
             git checkout claude/huwa-cleaning-website-PJ5Ql
             git reset --hard origin/claude/huwa-cleaning-website-PJ5Ql
-            git clean -fd
-            npm ci
+            npm ci --omit=dev
             npx prisma generate
             npx prisma db push --skip-generate
-            node -e "
-              const {PrismaClient}=require('@prisma/client');
-              const p=new PrismaClient();
-              p.setting.deleteMany({where:{key:'logo_url'}})
-               .then(r=>{console.log('logo_url entries removed:',r.count);return p.\$disconnect();})
-               .catch(e=>{console.error(e);return p.\$disconnect();});
-            "
-            rm -rf .next
-            npm run build
-            # PM2 robust neu starten: delete + start mit explizitem npm-Pfad
+            echo "✅ Code aktualisiert: $(date)"
+
+      - name: Build auf Server kopieren
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: 22
+          source: ".next/"
+          target: "/var/www/huwa/"
+          rm: false
+
+      - name: PM2 neustarten
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+            cd /var/www/huwa
             pm2 delete huwa-web || true
             pm2 start "$(which npm) start" --name huwa-web --cwd /var/www/huwa
             sleep 10
             echo "--- PM2 Status ---"
             pm2 status
-            echo "--- PM2 Logs (letzte 30 Zeilen) ---"
-            pm2 logs huwa-web --lines 30 --nostream || true
+            echo "--- PM2 Logs (letzte 20 Zeilen) ---"
+            pm2 logs huwa-web --lines 20 --nostream || true
             pm2 save
             echo "✅ Deployment erfolgreich: $(date)"
