@@ -28,7 +28,14 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       gsap.ticker.add(tickerFn);
       gsap.ticker.lagSmoothing(0);
 
-      window.addEventListener('load', () => ScrollTrigger.refresh());
+      // ScrollTrigger.refresh() needs to run after all components have mounted
+      // 'load' may already be past, so check readyState
+      const doRefresh = () => ScrollTrigger.refresh();
+      if (document.readyState === 'complete') {
+        setTimeout(doRefresh, 100);
+      } else {
+        window.addEventListener('load', doRefresh, { once: true });
+      }
     }).catch(() => { /* Lenis optional — GSAP works standalone */ });
 
     return () => {

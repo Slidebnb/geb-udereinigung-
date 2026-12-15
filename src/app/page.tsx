@@ -5,7 +5,9 @@ import { getSettings } from '@/lib/get-settings';
 import { prisma } from '@/lib/prisma';
 import HeroSection from '@/components/home/HeroSection';
 import MarqueeTicker from '@/components/home/MarqueeTicker';
-import StackingServices from '@/components/home/StackingServices';
+import dynamic from 'next/dynamic';
+
+const StackingServices = dynamic(() => import('@/components/home/StackingServices'), { ssr: false });
 import PriceCalculator from '@/components/home/PriceCalculator';
 import AnimatedHomeSections from '@/components/home/AnimatedHomeSections';
 
