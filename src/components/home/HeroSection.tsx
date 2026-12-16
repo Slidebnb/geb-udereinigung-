@@ -133,9 +133,9 @@ export default function HeroSection() {
         {/* Stats — CSS-Animation, garantiert sichtbar */}
         <div className="flex flex-row gap-8 sm:gap-16 justify-center items-center border-t border-gray-100 pt-10">
           {[
-            { val: '10+', label: 'Jahre Erfahrung' },
+            { val: '4+', label: 'Jahre Erfahrung' },
             { val: '200+', label: 'Objekte betreut' },
-            { val: '100%', label: 'Festpreisgarantie' },
+            { val: '1', label: 'Ansprechpartner' },
           ].map((s, i) => (
             <div
               key={i}

@@ -45,13 +45,15 @@ function StatsSection() {
         if (!s.numeric) return;
         const el = sectionRef.current?.querySelector(`[data-count="${s.numeric}"]`);
         if (!el) return;
-        gsap.from({ val: 0 }, {
+        el.textContent = `0${s.suffix}`;
+        const obj = { val: 0 };
+        gsap.to(obj, {
           val: s.numeric,
-          duration: 1.6,
+          duration: 1.8,
           ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 85%' },
-          onUpdate: function () {
-            el.textContent = `${Math.round(this.targets()[0].val)}${s.suffix}`;
+          onUpdate() {
+            el.textContent = `${Math.round(obj.val)}${s.suffix}`;
           },
         });
       });
